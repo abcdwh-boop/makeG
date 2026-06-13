@@ -430,3 +430,12 @@ body {
   border-color: rgba(46, 204, 113, 0.3);
   color: var(--pastel-green);
 }
+
+.material-symbols-outlined {
+  vertical-align: middle;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+

@@ -99,7 +99,9 @@ export default function StudentInput({ students, setStudents, groupCount, setGro
       {/* Left Column: Settings and Input */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
         <div className="glass-panel">
-          <h2 style={{ marginBottom: '16px', color: 'var(--neon-blue)', fontSize: '1.4rem' }}>✍️ 학생 일괄 추가</h2>
+          <h2 style={{ marginBottom: '16px', color: 'var(--neon-blue)', fontSize: '1.4rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <span className="material-symbols-outlined">edit_note</span> 학생 일괄 추가
+          </h2>
           <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginBottom: '12px' }}>
             이름을 엔터(줄바꿈)나 쉼표(,)로 구분해서 한 번에 입력할 수 있습니다.
           </p>
@@ -109,7 +111,11 @@ export default function StudentInput({ students, setStudents, groupCount, setGro
             value={bulkInput}
             onChange={(e) => setBulkInput(e.target.value)}
           />
-          {errorMsg && <p style={{ color: '#ff4d4d', fontSize: '0.9rem', marginTop: '8px' }}>⚠️ {errorMsg}</p>}
+          {errorMsg && (
+            <p style={{ color: '#ff4d4d', fontSize: '0.9rem', marginTop: '8px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+              <span className="material-symbols-outlined" style={{ fontSize: '1.1rem' }}>warning</span> {errorMsg}
+            </p>
+          )}
           <button 
             className="btn-primary" 
             style={{ width: '100%', marginTop: '12px', justifyContent: 'center' }}
@@ -120,7 +126,9 @@ export default function StudentInput({ students, setStudents, groupCount, setGro
         </div>
 
         <div className="glass-panel">
-          <h2 style={{ marginBottom: '16px', color: 'var(--neon-purple)', fontSize: '1.4rem' }}>⚙️ 모둠 설정</h2>
+          <h2 style={{ marginBottom: '16px', color: 'var(--neon-purple)', fontSize: '1.4rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <span className="material-symbols-outlined">settings</span> 모둠 설정
+          </h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             <div>
               <label className="input-label">구성할 모둠 개수</label>
@@ -140,10 +148,16 @@ export default function StudentInput({ students, setStudents, groupCount, setGro
                 <span>총 학생 수:</span>
                 <span style={{ fontWeight: 'bold' }}>{students.length}명</span>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px', alignItems: 'center' }}>
                 <span>남학생 / 여학생:</span>
-                <span>
-                  <span style={{ color: '#00d2ff' }}>♂️ {maleCount}</span> / <span style={{ color: '#ff007f' }}>♀️ {femaleCount}</span>
+                <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                  <span style={{ color: '#00d2ff', display: 'inline-flex', alignItems: 'center', gap: '2px' }}>
+                    <span className="material-symbols-outlined" style={{ fontSize: '1.1rem' }}>male</span>{maleCount}
+                  </span>
+                  /
+                  <span style={{ color: '#ff007f', display: 'inline-flex', alignItems: 'center', gap: '2px' }}>
+                    <span className="material-symbols-outlined" style={{ fontSize: '1.1rem' }}>female</span>{femaleCount}
+                  </span>
                 </span>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
@@ -154,10 +168,10 @@ export default function StudentInput({ students, setStudents, groupCount, setGro
 
             <button 
               className="btn-neon-purple"
-              style={{ width: '100%', justifyContent: 'center' }}
+              style={{ width: '100%', justifyContent: 'center', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
               onClick={handleNextStep}
             >
-              모둠 자동 짜기 🚀
+              모둠 자동 짜기 <span className="material-symbols-outlined">rocket_launch</span>
             </button>
           </div>
         </div>
@@ -166,14 +180,16 @@ export default function StudentInput({ students, setStudents, groupCount, setGro
       {/* Right Column: Student List & Detailed Setup */}
       <div className="glass-panel" style={{ display: 'flex', flexDirection: 'column' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap', gap: '10px' }}>
-          <h2 style={{ color: 'var(--neon-blue)', fontSize: '1.4rem' }}>📋 학생 명단 ({students.length}명)</h2>
+          <h2 style={{ color: 'var(--neon-blue)', fontSize: '1.4rem', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+            <span className="material-symbols-outlined">group</span> 학생 명단 ({students.length}명)
+          </h2>
           {students.length > 0 && (
             <div style={{ display: 'flex', gap: '8px' }}>
-              <button className="btn-secondary" style={{ padding: '6px 12px', fontSize: '0.85rem' }} onClick={randomizeAll}>
-                🎲 랜덤 성별/능력치
+              <button className="btn-secondary" style={{ padding: '6px 12px', fontSize: '0.85rem', display: 'inline-flex', alignItems: 'center', gap: '4px' }} onClick={randomizeAll}>
+                <span className="material-symbols-outlined" style={{ fontSize: '1.1rem' }}>shuffle</span> 랜덤 성별/능력치
               </button>
-              <button className="btn-secondary" style={{ padding: '6px 12px', fontSize: '0.85rem', borderColor: 'rgba(255, 77, 77, 0.4)', color: '#ff4d4d' }} onClick={clearAll}>
-                🗑️ 전체 삭제
+              <button className="btn-secondary" style={{ padding: '6px 12px', fontSize: '0.85rem', borderColor: 'rgba(255, 77, 77, 0.4)', color: '#ff4d4d', display: 'inline-flex', alignItems: 'center', gap: '4px' }} onClick={clearAll}>
+                <span className="material-symbols-outlined" style={{ fontSize: '1.1rem' }}>delete_forever</span> 전체 삭제
               </button>
             </div>
           )}
@@ -181,7 +197,7 @@ export default function StudentInput({ students, setStudents, groupCount, setGro
 
         {students.length === 0 ? (
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '40px 20px', color: 'var(--text-muted)' }}>
-            <span style={{ fontSize: '3rem', marginBottom: '10px' }}>🧬</span>
+            <span className="material-symbols-outlined" style={{ fontSize: '3rem', marginBottom: '10px', color: 'var(--pastel-blue)' }}>science</span>
             <p>학생이 아직 등록되지 않았습니다.</p>
             <p style={{ fontSize: '0.85rem' }}>왼쪽 일괄 추가 창에 학생 이름들을 넣어 등록해 보세요!</p>
           </div>
@@ -203,10 +219,13 @@ export default function StudentInput({ students, setStudents, groupCount, setGro
                     <td style={{ padding: '10px 8px' }}>
                       <button 
                         className={`badge-gender ${student.gender === 'M' ? 'gender-male' : 'gender-female'}`}
-                        style={{ border: 'none', cursor: 'pointer', width: '70px', padding: '6px' }}
+                        style={{ border: 'none', cursor: 'pointer', width: '75px', padding: '6px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '2px' }}
                         onClick={() => toggleGender(student.id)}
                       >
-                        {student.gender === 'M' ? '남 ♂' : '여 ♀'}
+                        <span className="material-symbols-outlined" style={{ fontSize: '1rem' }}>
+                          {student.gender === 'M' ? 'male' : 'female'}
+                        </span>
+                        {student.gender === 'M' ? '남' : '여'}
                       </button>
                     </td>
                     <td style={{ padding: '10px 8px' }}>
@@ -226,10 +245,10 @@ export default function StudentInput({ students, setStudents, groupCount, setGro
                     </td>
                     <td style={{ padding: '10px 8px', textAlign: 'center' }}>
                       <button 
-                        style={{ background: 'none', border: 'none', color: '#ff4d4d', cursor: 'pointer', fontSize: '1.1rem' }}
+                        style={{ background: 'none', border: 'none', color: '#ff4d4d', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '100%' }}
                         onClick={() => removeStudent(student.id)}
                       >
-                        ❌
+                        <span className="material-symbols-outlined" style={{ fontSize: '1.2rem' }}>delete</span>
                       </button>
                     </td>
                   </tr>

@@ -193,36 +193,42 @@ export default function SlotMachineReveal({ groups, onBackToEdit }) {
     <div className="glass-panel" style={{ display: 'flex', flexDirection: 'column', gap: '20px', minHeight: '500px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '15px' }}>
         <div>
-          <h2 className="glow-title" style={{ fontSize: '2rem', marginBottom: '0' }}>🎰 모둠 배정 슬롯머신</h2>
+          <h2 className="glow-title" style={{ fontSize: '2rem', marginBottom: '0', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+            <span className="material-symbols-outlined" style={{ fontSize: '2.2rem', color: 'var(--pastel-purple)' }}>casino</span>
+            모둠 배정 슬롯머신
+          </h2>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
             화면을 학생들에게 띄워두고 아래 버튼을 눌러 모둠을 공개해 보세요!
           </p>
         </div>
         <div style={{ display: 'flex', gap: '12px' }}>
-          <button className="btn-secondary" onClick={onBackToEdit} disabled={isPlaying}>
-            ◀ 돌아가기
+          <button className="btn-secondary" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }} onClick={onBackToEdit} disabled={isPlaying}>
+            <span className="material-symbols-outlined" style={{ fontSize: '1.2rem' }}>arrow_back</span> 돌아가기
           </button>
           {!isFinished && activeRow < maxMembers - 1 && (
             <>
               <button 
                 className="btn-primary" 
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
                 onClick={handleNext}
                 disabled={isPlaying}
               >
-                {activeRow === -1 ? '첫 번째 멤버 공개 🎲' : '다음 멤버 공개 🎲'}
+                {activeRow === -1 ? '첫 번째 멤버 공개' : '다음 멤버 공개'} 
+                <span className="material-symbols-outlined">casino</span>
               </button>
               <button 
                 className="btn-neon-purple" 
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
                 onClick={startAutoPlay}
                 disabled={isPlaying || autoPlayRef.current !== null}
               >
-                자동 공개 시작 ⚡
+                자동 공개 시작 <span className="material-symbols-outlined">bolt</span>
               </button>
             </>
           )}
           {isFinished && (
-            <button className="btn-primary" onClick={onBackToEdit} style={{ background: 'linear-gradient(135deg, var(--neon-green), #00ba13)' }}>
-              🎉 발표 완료! 처음으로 돌아가기
+            <button className="btn-primary" onClick={onBackToEdit} style={{ background: 'linear-gradient(135deg, var(--neon-green), #00ba13)', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+              발표 완료! 처음으로 돌아가기 <span className="material-symbols-outlined">celebration</span>
             </button>
           )}
         </div>
@@ -285,9 +291,13 @@ export default function SlotMachineReveal({ groups, onBackToEdit }) {
                           marginLeft: 'auto',
                           fontSize: '0.75rem',
                           color: member.gender === 'M' ? '#00d2ff' : '#ff007f',
-                          fontWeight: 'bold'
+                          fontWeight: 'bold',
+                          display: 'inline-flex',
+                          alignItems: 'center'
                         }}>
-                          {member.gender === 'M' ? '♂️' : '♀️'}
+                          <span className="material-symbols-outlined" style={{ fontSize: '1.2rem' }}>
+                            {member.gender === 'M' ? 'male' : 'female'}
+                          </span>
                         </span>
                       </div>
                     </div>
@@ -309,7 +319,11 @@ export default function SlotMachineReveal({ groups, onBackToEdit }) {
           borderRadius: '8px',
           marginTop: '20px'
         }}>
-          <h3 style={{ color: 'var(--neon-green)', fontSize: '1.5rem', marginBottom: '8px' }}>🎉 모든 모둠이 공개되었습니다! 🎉</h3>
+          <h3 style={{ color: 'var(--neon-green)', fontSize: '1.5rem', marginBottom: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+            <span className="material-symbols-outlined" style={{ fontSize: '2rem' }}>celebration</span> 
+            모든 모둠이 공개되었습니다! 
+            <span className="material-symbols-outlined" style={{ fontSize: '2rem' }}>celebration</span>
+          </h3>
           <p style={{ color: 'var(--text-secondary)' }}>학생들과 함께 즐거운 과학 탐구 실험/수업을 시작해 보세요!</p>
         </div>
       )}

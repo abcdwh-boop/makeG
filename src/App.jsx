@@ -34,7 +34,10 @@ function App() {
   return (
     <>
       <header className="title-container">
-        <h1 className="glow-title">🧪 사이언스 모둠 생성기</h1>
+        <h1 className="glow-title" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+          <span className="material-symbols-outlined" style={{ fontSize: '2.8rem', color: 'var(--pastel-blue)' }}>science</span>
+          사이언스 모둠 생성기
+        </h1>
         <p className="subtitle">
           능력치와 성비를 맞춰 공정하고 재미있게 과학 탐구 모둠을 구성해 보세요!
         </p>
@@ -81,8 +84,8 @@ function App() {
         )}
       </main>
 
-      <footer style={{ textAlign: 'center', marginTop: '40px', padding: '20px 0', borderTop: '1px solid var(--card-border)', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
-        🧬 사이언스 모둠 생성기 - 중학교 과학 수업용 교구 | DB 저장 없음 (웹 브라우저 임시 보관)
+      <footer style={{ textAlign: 'center', marginTop: '40px', padding: '20px 0', borderTop: '1px solid var(--card-border)', color: 'var(--text-muted)', fontSize: '0.85rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}>
+        <span className="material-symbols-outlined" style={{ fontSize: '1.1rem' }}>dna</span> 사이언스 모둠 생성기 - 중학교 과학 수업용 교구 | DB 저장 없음 (웹 브라우저 임시 보관)
       </footer>
     </>
   );

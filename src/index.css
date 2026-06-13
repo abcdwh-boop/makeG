@@ -1,3 +1,10 @@
+@font-face {
+    font-family: 'LeeSunSinDotum';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_two@1.0/YiSunShinDotumM.woff') format('woff');
+    font-weight: normal;
+    font-display: swap;
+}
+
 :root {
   /* Pastel Color Palette */
   --bg-light: #f5f7fb;
@@ -24,7 +31,7 @@
   --card-hover-border: rgba(112, 161, 255, 0.5);
   
   --glass-shadow: 0 10px 30px rgba(164, 176, 190, 0.15);
-  --font-family: 'Outfit', 'Noto Sans KR', sans-serif;
+  --font-family: 'LeeSunSinDotum', 'Outfit', 'Noto Sans KR', sans-serif;
   
   transition: background-color 0.3s ease, border-color 0.3s ease;
 }

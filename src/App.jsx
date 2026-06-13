@@ -1,0 +1,91 @@
+import React, { useState } from 'react';
+import StudentInput from './components/StudentInput';
+import TeacherAdjust from './components/TeacherAdjust';
+import SlotMachineReveal from './components/SlotMachineReveal';
+import { generateGroups } from './utils/grouping';
+
+function App() {
+  const [step, setStep] = useState('input'); // 'input' | 'adjust' | 'reveal'
+  const [students, setStudents] = useState([
+    // Demo starting data for testing
+    { id: 1, name: '이지민', gender: 'F', ability: 4 },
+    { id: 2, name: '김태현', gender: 'M', ability: 5 },
+    { id: 3, name: '박하은', gender: 'F', ability: 3 },
+    { id: 4, name: '최재형', gender: 'M', ability: 2 },
+    { id: 5, name: '정서윤', gender: 'F', ability: 5 },
+    { id: 6, name: '강동우', gender: 'M', ability: 4 },
+    { id: 7, name: '윤지아', gender: 'F', ability: 3 },
+    { id: 8, name: '한현우', gender: 'M', ability: 1 },
+    { id: 9, name: '송민서', gender: 'F', ability: 2 },
+    { id: 10, name: '오준혁', gender: 'M', ability: 3 },
+    { id: 11, name: '임예원', gender: 'F', ability: 4 },
+    { id: 12, name: '황성민', gender: 'M', ability: 5 }
+  ]);
+  const [groupCount, setGroupCount] = useState(3);
+  const [groups, setGroups] = useState([]);
+
+  // Generate initial groups
+  const handleGenerate = () => {
+    const initialGroups = generateGroups(students, groupCount);
+    setGroups(initialGroups);
+    setStep('adjust');
+  };
+
+  return (
+    <>
+      <header className="title-container">
+        <h1 className="glow-title">🧪 사이언스 모둠 생성기</h1>
+        <p className="subtitle">
+          능력치와 성비를 맞춰 공정하고 재미있게 과학 탐구 모둠을 구성해 보세요!
+        </p>
+      </header>
+
+      {/* Progress Indicator */}
+      <div className="step-indicator">
+        <div className={`step-dot ${step === 'input' ? 'active' : 'done'}`}>
+          1. 학생 등록 & 조건 설정
+        </div>
+        <div className={`step-dot ${step === 'adjust' ? 'active' : step === 'reveal' ? 'done' : ''}`}>
+          2. 교사용 비밀 조정
+        </div>
+        <div className={`step-dot ${step === 'reveal' ? 'active' : ''}`}>
+          3. 슬롯머신 공개
+        </div>
+      </div>
+
+      <main style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+        {step === 'input' && (
+          <StudentInput
+            students={students}
+            setStudents={setStudents}
+            groupCount={groupCount}
+            setGroupCount={setGroupCount}
+            onNext={handleGenerate}
+          />
+        )}
+
+        {step === 'adjust' && (
+          <TeacherAdjust
+            groups={groups}
+            setGroups={setGroups}
+            onBack={() => setStep('input')}
+            onStartReveal={() => setStep('reveal')}
+          />
+        )}
+
+        {step === 'reveal' && (
+          <SlotMachineReveal
+            groups={groups}
+            onBackToEdit={() => setStep('adjust')}
+          />
+        )}
+      </main>
+
+      <footer style={{ textAlign: 'center', marginTop: '40px', padding: '20px 0', borderTop: '1px solid var(--card-border)', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
+        🧬 사이언스 모둠 생성기 - 중학교 과학 수업용 교구 | DB 저장 없음 (웹 브라우저 임시 보관)
+      </footer>
+    </>
+  );
+}
+
+export default App;

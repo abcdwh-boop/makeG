@@ -446,3 +446,538 @@ body {
   font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
 }
 
+/* ==========================================
+   AI Ethics Gate Component Styles
+   ========================================== */
+.ethics-gate-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px 0;
+  width: 100%;
+  animation: popIn 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.ethics-card {
+  width: 100%;
+  max-width: 1000px;
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: 20px;
+  padding: 40px;
+}
+
+.ethics-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.ethics-badge-top {
+  display: inline-block;
+  padding: 6px 14px;
+  background: var(--pastel-blue-light);
+  color: var(--pastel-blue);
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: 20px;
+  margin-bottom: 12px;
+  border: 1px solid rgba(112, 161, 255, 0.2);
+}
+
+.ethics-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #ff9f43, #ff5e36);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 10px;
+  letter-spacing: -0.5px;
+}
+
+.ethics-subtitle {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* Table Design */
+.ethics-table-wrapper {
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #e1e8f2;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+  margin-bottom: 30px;
+}
+
+.ethics-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.ethics-table th {
+  background: linear-gradient(135deg, #ffb84c, #ff9f43);
+  color: #ffffff;
+  padding: 16px 20px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.th-value {
+  width: 140px;
+}
+
+.th-guide {
+  /* Rest of the space */
+}
+
+.ethics-row {
+  border-bottom: 1px solid #eef2f7;
+  transition: background-color 0.2s ease;
+}
+
+.ethics-row:last-child {
+  border-bottom: none;
+}
+
+.ethics-row:hover {
+  background-color: #fafbfc;
+}
+
+.td-value {
+  padding: 20px;
+  vertical-align: middle;
+  border-right: 1px solid #eef2f7;
+  background-color: #fcfdfe;
+}
+
+.badge-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.value-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #ffffff;
+  width: 100px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.value-badge .badge-icon {
+  font-size: 1.05rem;
+}
+
+.value-initiative {
+  background: #f39c12; /* Orange for 주도성 */
+}
+
+.value-purpose {
+  background: #2ecc71; /* Green for 합목적성 */
+}
+
+.value-safety {
+  background: #3498db; /* Blue for 안전성 */
+}
+
+.value-transparency {
+  background: #f1c40f; /* Yellow/Gold for 투명성 */
+  color: #2c3e50;
+}
+
+.td-guide-title {
+  padding: 20px;
+  width: 130px;
+  vertical-align: middle;
+  text-align: center;
+  border-right: 1px solid #eef2f7;
+  background-color: #fafbfc;
+}
+
+.guide-label-num {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #e67e22;
+  margin-bottom: 4px;
+}
+
+.guide-label-sub {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.td-guide-content {
+  padding: 20px 24px;
+  vertical-align: middle;
+}
+
+.guide-heading {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.guide-description {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Agreement Section */
+.ethics-agreement-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding-top: 15px;
+}
+
+.checkbox-container {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: color 0.2s;
+}
+
+.checkbox-container:hover {
+  color: #ff5e36;
+}
+
+.checkbox-container input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.checkbox-custom {
+  position: relative;
+  height: 20px;
+  width: 20px;
+  background-color: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.checkbox-container input:checked ~ .checkbox-custom {
+  background-color: #ff5e36;
+  border-color: #ff5e36;
+  box-shadow: 0 0 8px rgba(255, 94, 54, 0.3);
+}
+
+.checkbox-custom:after {
+  content: "";
+  position: absolute;
+  display: none;
+  left: 6px;
+  top: 2px;
+  width: 5px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.checkbox-container input:checked ~ .checkbox-custom:after {
+  display: block;
+}
+
+.checkbox-text {
+  line-height: 1.4;
+}
+
+.ethics-btn {
+  width: 100%;
+  max-width: 520px;
+  padding: 16px 30px;
+  font-size: 1.1rem;
+  border-radius: 14px;
+  justify-content: center;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  transition: all 0.3s ease;
+}
+
+.ethics-btn.disabled {
+  background: #cbd5e1;
+  color: #94a3b8;
+  cursor: not-allowed;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+.ethics-btn.active {
+  background: linear-gradient(135deg, #ff9f43, #ff5e36);
+  box-shadow: 0 4px 15px rgba(255, 94, 54, 0.35);
+}
+
+.ethics-btn.active:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 94, 54, 0.5);
+}
+
+/* Responsive Table to Cards */
+@media (max-width: 768px) {
+  .ethics-card {
+    padding: 24px;
+  }
+  
+  .ethics-title {
+    font-size: 1.6rem;
+  }
+  
+  .ethics-table,
+  .ethics-table thead,
+  .ethics-table tbody,
+  .ethics-table tr,
+  .ethics-table th,
+  .ethics-table td {
+    display: block;
+    width: 100%;
+  }
+  
+  .ethics-table thead tr {
+    position: absolute;
+    top: -9999px;
+    left: -9999px;
+  }
+  
+  .ethics-row {
+    border-bottom: 2px solid #e2e8f0;
+    padding: 16px 0;
+  }
+  
+  .ethics-row:last-child {
+    border-bottom: none;
+  }
+  
+  .td-value {
+    border-right: none;
+    border-bottom: 1px dashed #e2e8f0;
+    padding: 10px 12px;
+    background-color: transparent;
+  }
+  
+  .badge-stack {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+  
+  .td-guide-title {
+    border-right: none;
+    text-align: left;
+    padding: 10px 12px;
+    background-color: transparent;
+  }
+  
+  .guide-label-num {
+    display: inline-block;
+    margin-right: 8px;
+    margin-bottom: 0;
+  }
+  
+  .guide-label-sub {
+    display: inline-block;
+    font-size: 1rem;
+    color: #e67e22;
+  }
+  
+  .td-guide-content {
+    padding: 10px 12px;
+  }
+  
+  .guide-heading {
+    font-size: 1rem;
+    margin-bottom: 6px;
+  }
+  
+  .guide-description {
+    font-size: 0.85rem;
+  }
+  
+  .checkbox-text {
+    font-size: 0.85rem;
+  }
+  
+  .ethics-btn {
+    font-size: 1rem;
+    padding: 14px 20px;
+  }
+}
+
+/* ==========================================
+   Document Modal Styles
+   ========================================== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(44, 62, 80, 0.5);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+  animation: fadeIn 0.25s ease-out;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 700px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.95) !important;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 20px 50px rgba(44, 62, 80, 0.15);
+  animation: scaleUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 24px;
+  border-bottom: 1px solid #eef2f7;
+}
+
+.modal-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.modal-close-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+
+.modal-close-btn:hover {
+  background-color: #f1f5fa;
+  color: #ff5e36;
+}
+
+.modal-content {
+  padding: 24px;
+  overflow-y: auto;
+  flex: 1;
+  text-align: left;
+}
+
+.modal-footer {
+  padding: 16px 24px;
+  border-top: 1px solid #eef2f7;
+  display: flex;
+  justify-content: flex-end;
+  background-color: #fafbfc;
+}
+
+/* Modal Markdown Parsing Styles */
+.modal-md-h1 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #2c3e50;
+  margin-top: 10px;
+  margin-bottom: 16px;
+  border-bottom: 2px solid #eef2f7;
+  padding-bottom: 8px;
+}
+
+.modal-md-h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-top: 20px;
+  margin-bottom: 8px;
+}
+
+.modal-md-li {
+  margin-left: 20px;
+  margin-top: 4px;
+  margin-bottom: 4px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  list-style-type: disc;
+}
+
+.modal-md-hr {
+  border: none;
+  border-top: 1px solid #eef2f7;
+  margin: 16px 0;
+}
+
+.modal-md-p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+.footer-link {
+  color: var(--pastel-blue);
+  text-decoration: underline;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.footer-link:hover {
+  color: #ff5e36;
+  background-color: rgba(255, 94, 54, 0.05);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleUp {
+  from { transform: scale(0.92); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+
+

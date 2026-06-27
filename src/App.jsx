@@ -2,10 +2,18 @@ import React, { useState } from 'react';
 import StudentInput from './components/StudentInput';
 import TeacherAdjust from './components/TeacherAdjust';
 import SlotMachineReveal from './components/SlotMachineReveal';
+import EthicsGate from './components/EthicsGate';
+import DocumentModal from './components/DocumentModal';
 import { generateGroups } from './utils/grouping';
 
+// Raw markdown imports from root directory
+import privacyPolicyText from '../개인정보처리방침.md?raw';
+import termsText from '../이용약관.md?raw';
+
 function App() {
+  const [agreed, setAgreed] = useState(() => localStorage.getItem('ethics_agreed_grouping') === 'true');
   const [step, setStep] = useState('input'); // 'input' | 'adjust' | 'reveal'
+  const [modalState, setModalState] = useState({ isOpen: false, title: '', content: '' });
   const [students, setStudents] = useState([
     // Demo starting data for testing
     { id: 1, name: '이지민', gender: 'F', ability: 4 },
@@ -44,49 +52,112 @@ function App() {
       </header>
 
       {/* Progress Indicator */}
-      <div className="step-indicator">
-        <div className={`step-dot ${step === 'input' ? 'active' : 'done'}`}>
-          1. 학생 등록 & 조건 설정
+      {agreed && (
+        <div className="step-indicator">
+          <div className={`step-dot ${step === 'input' ? 'active' : 'done'}`}>
+            1. 학생 등록 & 조건 설정
+          </div>
+          <div className={`step-dot ${step === 'adjust' ? 'active' : step === 'reveal' ? 'done' : ''}`}>
+            2. 교사용 비밀 조정
+          </div>
+          <div className={`step-dot ${step === 'reveal' ? 'active' : ''}`}>
+            3. 슬롯머신 공개
+          </div>
         </div>
-        <div className={`step-dot ${step === 'adjust' ? 'active' : step === 'reveal' ? 'done' : ''}`}>
-          2. 교사용 비밀 조정
-        </div>
-        <div className={`step-dot ${step === 'reveal' ? 'active' : ''}`}>
-          3. 슬롯머신 공개
-        </div>
-      </div>
+      )}
 
       <main style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
-        {step === 'input' && (
-          <StudentInput
-            students={students}
-            setStudents={setStudents}
-            groupCount={groupCount}
-            setGroupCount={setGroupCount}
-            onNext={handleGenerate}
+        {!agreed ? (
+          <EthicsGate
+            onAgree={() => {
+              localStorage.setItem('ethics_agreed_grouping', 'true');
+              setAgreed(true);
+            }}
           />
-        )}
+        ) : (
+          <>
+            {step === 'input' && (
+              <StudentInput
+                students={students}
+                setStudents={setStudents}
+                groupCount={groupCount}
+                setGroupCount={setGroupCount}
+                onNext={handleGenerate}
+              />
+            )}
 
-        {step === 'adjust' && (
-          <TeacherAdjust
-            groups={groups}
-            setGroups={setGroups}
-            onBack={() => setStep('input')}
-            onStartReveal={() => setStep('reveal')}
-          />
-        )}
+            {step === 'adjust' && (
+              <TeacherAdjust
+                groups={groups}
+                setGroups={setGroups}
+                onBack={() => setStep('input')}
+                onStartReveal={() => setStep('reveal')}
+              />
+            )}
 
-        {step === 'reveal' && (
-          <SlotMachineReveal
-            groups={groups}
-            onBackToEdit={() => setStep('adjust')}
-          />
+            {step === 'reveal' && (
+              <SlotMachineReveal
+                groups={groups}
+                onBackToEdit={() => setStep('adjust')}
+              />
+            )}
+          </>
         )}
       </main>
 
-      <footer style={{ textAlign: 'center', marginTop: '40px', padding: '20px 0', borderTop: '1px solid var(--card-border)', color: 'var(--text-muted)', fontSize: '0.85rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}>
-        <span className="material-symbols-outlined" style={{ fontSize: '1.1rem' }}>dna</span> 사이언스 모둠 생성기 - 중학교 과학 수업용 교구 | DB 저장 없음 (웹 브라우저 임시 보관)
+      <footer style={{ textAlign: 'center', marginTop: '40px', padding: '20px 0', borderTop: '1px solid var(--card-border)', color: 'var(--text-muted)', fontSize: '0.85rem', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+        <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap', justifyContent: 'center' }}>
+          <button className="footer-link" onClick={() => setModalState({ isOpen: true, title: '이용약관', content: termsText })}>
+            이용약관
+          </button>
+          <span>|</span>
+          <button className="footer-link" onClick={() => setModalState({ isOpen: true, title: '개인정보처리방침', content: privacyPolicyText })}>
+            개인정보처리방침
+          </button>
+          {agreed && (
+            <>
+              <span>|</span>
+              <button 
+                onClick={() => {
+                  if (window.confirm('윤리 가이드 서약을 다시 확인하고 재동의하시겠습니까?')) {
+                    localStorage.removeItem('ethics_agreed_grouping');
+                    setAgreed(false);
+                  }
+                }}
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  color: 'var(--pastel-blue)',
+                  textDecoration: 'underline',
+                  cursor: 'pointer',
+                  fontSize: '0.85rem',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '2px',
+                  fontWeight: '600'
+                }}
+              >
+                <span className="material-symbols-outlined" style={{ fontSize: '0.95rem' }}>security</span>
+                [윤리 가이드 다시 보기]
+              </button>
+            </>
+          )}
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px', flexWrap: 'wrap', color: '#7f8c8d' }}>
+          <span className="material-symbols-outlined" style={{ fontSize: '1.1rem' }}>dna</span> 
+          <span>사이언스 모둠 생성기 - 중학교 과학 수업용 교구 | DB 저장 없음 (웹 브라우저 임시 보관)</span>
+        </div>
+        <div style={{ fontSize: '0.8rem', color: '#95a5a6', marginTop: '2px' }}>
+          © 2026 김원희. All rights reserved. | 개인정보책임자: 김원희 교사 (** 중학교) | 문의: 02-000-0000
+        </div>
       </footer>
+
+      <DocumentModal
+        isOpen={modalState.isOpen}
+        title={modalState.title}
+        content={modalState.content}
+        onClose={() => setModalState({ ...modalState, isOpen: false })}
+      />
     </>
   );
 }
